@@ -12,9 +12,8 @@ while cap.isOpened():
     # Conversion de l'image en format RGB pour Mediapipe
     rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 
-    # Détection des mains
-    Panier.Basket.get_position_basket(rgb_frame)
-
+    cv2.circle(frame, Panier.Basket.get_position_basket(frame,rgb_frame), 10, (0, 255, 0), -1)
+    
     # Afficher la vidéo
     cv2.imshow('Mediapipe Hand Recognition', frame)
 

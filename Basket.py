@@ -1,6 +1,6 @@
 import cv2
 import mediapipe as mp
-from Phase_de_jeu import GamePhase
+from Game_phase import GamePhase
 
 class Basket:
     def __init__(self):

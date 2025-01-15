@@ -1,7 +1,7 @@
 import cv2
 from Items import Item
-from Panier import Basket
-from Phase_de_jeu import GamePhase
+from Basket import Basket
+from Game_phase import GamePhase
 import random
 
 
@@ -21,9 +21,25 @@ class Game:
         self.items_in_game.append(Item(chosen_pos, chosen_element,("sprites/" + chosen_element + ".jpg")))
 
     def nouvelle_pos(self):
-        for item in self.items_in_game:
+        indices_to_remove = []
+        for i, item in enumerate(self.items_in_game):
             new_coordinates = item.coordinates[0] + 1* self.game_phase.speed
-            item.coordinates[0] = new_coordinates
+            if new_coordinates > self.resolution()[1] - 50:
+                # self.items_in_game.pop(i)
+                indices_to_remove.append(i)
+            else:
+                self.items_in_game[i].coordinates[0] = new_coordinates
+        for i in indices_to_remove:
+            self.items_in_game.pop(i)
+
+
+        # for indice_item in range(len(self.items_in_game)):
+        #     print(len(self.items_in_game),indice_item)
+        #     new_coordinates = self.items_in_game[indice_item].coordinates[0] + 1* self.game_phase.speed
+        #     if new_coordinates > self.resolution()[1] - 50:
+        #         self.items_in_game.pop(indice_item)
+        #     else:
+        #         self.items_in_game[indice_item ].coordinates[0] = new_coordinates
 
     def display(self, frame):
         self.nouvelle_pos()

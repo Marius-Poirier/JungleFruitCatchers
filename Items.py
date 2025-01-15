@@ -1,5 +1,10 @@
-class Items:
-    paths = {"apple": "sprites/apple.jpg", "pear": "sprites/pear.jpg", "bomb": "sprites/bomb.jpg", "super_bomb": "sprites/super_bomb.jpg"}
+import cv2
 
-    def __init__(self, coordinates):
-        self.coordinates = coordinates
+class Item:
+
+    def __init__(self, coordinates, nom, path):
+        self.coordinates = coordinates  #height is in the first position
+        self.nom = nom
+        self.path = path
+        self.sprite = cv2.imread(self.path, cv2.IMREAD_COLOR)
+        self.sprite = cv2.resize(self.sprite,(50,50))

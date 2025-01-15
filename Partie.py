@@ -10,22 +10,29 @@ class Game:
     def __init__(self):
         self.cap = cv2.VideoCapture(0)  # Initialise la capture vidéo
         self.game_phase = GamePhase()
+        self.items_in_game = []
 
     def create_items(self): 
         width = self.resolution()[0]
-        possible_positions = [(0, i) for i in range(50, width-50)]  # Générer des positions possibles
+        possible_positions = [[0, i] for i in range(50, width-50)]  # Générer des positions possibles
         elements = ["apple", "pear", "bomb", "super_bomb"]
         chosen_element = random.choices(elements, weights=self.game_phase.spawn_rate, k=1)[0]
-        chosen_pos = tuple(map(int, random.choices(possible_positions, k=1)[0]))
-        return Item(chosen_pos, chosen_element,("sprites/" + chosen_element + ".jpg"))
+        chosen_pos = list(map(int, random.choices(possible_positions, k=1)[0]))
+        self.items_in_game.append(Item(chosen_pos, chosen_element,("sprites/" + chosen_element + ".jpg")))
 
-    def display(self, frame, items_to_display):
-        for k in items_to_display:
+    def nouvelle_pos(self):
+        for item in self.items_in_game:
+            new_coordinates = item.coordinates[0] + 1* self.game_phase.speed
+            item.coordinates[0] = new_coordinates
+
+    def display(self, frame):
+        self.nouvelle_pos()
+        for item in self.items_in_game:
             # Récupérer la taille de l'image de superposition
-            overlay_h, overlay_w = k.sprite.shape[:2]
+            overlay_h, overlay_w = item.sprite.shape[:2]
 
             # Récupérer les coordonnées de l'item
-            y_offset, x_offset = int(k.coordinates[0]), int(k.coordinates[1])
+            y_offset, x_offset = item.coordinates[0], item.coordinates[1]
 
             # Ajuster les dimensions si elles dépassent les limites
             if y_offset + overlay_h > frame.shape[0]:
@@ -34,7 +41,7 @@ class Game:
                 overlay_w = frame.shape[1] - x_offset
 
             # Coller directement l'image redimensionnée sur le cadre
-            frame[y_offset:y_offset+overlay_h, x_offset:x_offset+overlay_w] = k.sprite
+            frame[y_offset:y_offset+overlay_h, x_offset:x_offset+overlay_w] = item.sprite
 
 
     def resolution(self):
@@ -64,7 +71,8 @@ class Game:
             cv2.circle(frame, basket_position, 10, (0, 255, 0), -1)
 
             # Afficher les items
-            self.display(frame, [self.create_items()])
+            self.create_items()
+            self.display(frame)
 
             # Afficher la vidéo
             cv2.imshow('Mediapipe Hand Recognition', frame)

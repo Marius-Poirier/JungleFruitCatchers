@@ -11,23 +11,27 @@ class Game:
 
     def __init__(self):
         self.cap = cv2.VideoCapture(0)  # Initialise la capture vidéo
+        cv2.namedWindow('game_window',cv2.WND_PROP_FULLSCREEN)
+        cv2.setWindowProperty('game_window', cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
         self.game_phase = GamePhase()
         self.items_in_game = []
         self.width = root.winfo_screenwidth()
         self.height = root.winfo_screenheight()
     
     def create_items(self): 
-        possible_positions = [[0, i] for i in range(50, self.width-50)]  # Générer des positions possibles
+        width_item = int(self.width/13)
+        heigth_item = int(self.height/13)
+        possible_positions = [[0, i] for i in range(int(width_item/2 + 1), self.width-width_item)]  # Générer des positions possibles
         elements = ["apple", "pear", "bomb", "super_bomb"]
         chosen_element = random.choices(elements, weights=self.game_phase.spawn_rate, k=1)[0]
         chosen_pos = list(map(int, random.choices(possible_positions, k=1)[0]))
-        self.items_in_game.append(Item(chosen_pos, chosen_element,("sprites/" + chosen_element + ".jpg")))
+        self.items_in_game.append(Item(chosen_pos, chosen_element,("sprites/" + chosen_element + ".jpg"),(width_item, heigth_item)))
 
     def nouvelle_pos(self):
         indices_to_remove = []
         for i, item in enumerate(self.items_in_game):
             new_coordinates = item.coordinates[0] + 1* self.game_phase.speed
-            if new_coordinates > self.height - 50:
+            if new_coordinates > self.height - int(self.height/13):
                 # self.items_in_game.pop(i)
                 indices_to_remove.append(i)
             else:
@@ -39,7 +43,7 @@ class Game:
         self.nouvelle_pos()
         for item in self.items_in_game:
             # Récupérer la taille de l'image de superposition
-            overlay_h, overlay_w = item.sprite.shape[:2]
+            overlay_h, overlay_w = int(self.height/13),int(self.width/13)
 
             # Récupérer les coordonnées de l'item
             y_offset, x_offset = item.coordinates[0], item.coordinates[1]
@@ -79,7 +83,7 @@ class Game:
             self.display(frame)
 
             # Afficher la vidéo
-            cv2.imshow('Mediapipe Hand Recognition', frame)
+            cv2.imshow('game_window', frame)
 
             # Quitter avec la touche 'q'
             if cv2.waitKey(1) & 0xFF == ord('q'):

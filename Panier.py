@@ -22,7 +22,7 @@ class Basket:
                 height, width, _ = frame.shape
                 
                 # Accéder au landmark 4 (bout du pouce)
-                thumb_tip = hand_landmarks.landmark[4]
+                thumb_tip = hand_landmarks.landmark[9]
                 
                 # Convertir les coordonnées normalisées en pixels
                 x_pixel = int(thumb_tip.x * width)

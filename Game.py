@@ -3,7 +3,9 @@ from Items import Item
 from Basket import Basket
 from Game_phase import GamePhase
 import random
+import tkinter
 
+root = tkinter.Tk()
 
 class Game:
 
@@ -11,10 +13,11 @@ class Game:
         self.cap = cv2.VideoCapture(0)  # Initialise la capture vidéo
         self.game_phase = GamePhase()
         self.items_in_game = []
-
+        self.width = root.winfo_screenwidth()
+        self.height = root.winfo_screenheight()
+    
     def create_items(self): 
-        width = self.resolution()[0]
-        possible_positions = [[0, i] for i in range(50, width-50)]  # Générer des positions possibles
+        possible_positions = [[0, i] for i in range(50, self.width-50)]  # Générer des positions possibles
         elements = ["apple", "pear", "bomb", "super_bomb"]
         chosen_element = random.choices(elements, weights=self.game_phase.spawn_rate, k=1)[0]
         chosen_pos = list(map(int, random.choices(possible_positions, k=1)[0]))
@@ -24,22 +27,13 @@ class Game:
         indices_to_remove = []
         for i, item in enumerate(self.items_in_game):
             new_coordinates = item.coordinates[0] + 1* self.game_phase.speed
-            if new_coordinates > self.resolution()[1] - 50:
+            if new_coordinates > self.height - 50:
                 # self.items_in_game.pop(i)
                 indices_to_remove.append(i)
             else:
                 self.items_in_game[i].coordinates[0] = new_coordinates
         for i in indices_to_remove:
             self.items_in_game.pop(i)
-
-
-        # for indice_item in range(len(self.items_in_game)):
-        #     print(len(self.items_in_game),indice_item)
-        #     new_coordinates = self.items_in_game[indice_item].coordinates[0] + 1* self.game_phase.speed
-        #     if new_coordinates > self.resolution()[1] - 50:
-        #         self.items_in_game.pop(indice_item)
-        #     else:
-        #         self.items_in_game[indice_item ].coordinates[0] = new_coordinates
 
     def display(self, frame):
         self.nouvelle_pos()
@@ -59,13 +53,6 @@ class Game:
             # Coller directement l'image redimensionnée sur le cadre
             frame[y_offset:y_offset+overlay_h, x_offset:x_offset+overlay_w] = item.sprite
 
-
-    def resolution(self):
-        # Récupérer les dimensions par défaut sans libérer la caméra
-        width = int(self.cap.get(cv2.CAP_PROP_FRAME_WIDTH))
-        height = int(self.cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-        return width, height
-
     def game_loop(self):
         if not self.cap.isOpened():
             print("Erreur : Impossible d'accéder à la caméra.")
@@ -78,7 +65,8 @@ class Game:
             if not ret:
                 print("Erreur : Impossible de lire un cadre vidéo.")
                 break
-
+            frame = cv2.flip(frame, 1)
+            frame = cv2.resize(frame,(self.width,self.height))
             # Conversion de l'image en format RGB pour Mediapipe
             rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 

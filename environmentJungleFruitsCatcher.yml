@@ -1,4 +1,4 @@
-name: Jungle_V2
+name: Jungle
 channels:
   - defaults
   - https://repo.anaconda.com/pkgs/main
@@ -49,4 +49,4 @@ dependencies:
       - sentencepiece==0.2.0
       - six==1.17.0
       - sounddevice==0.5.1
-prefix: /opt/anaconda3/envs/Jungle_V2
+prefix: /opt/anaconda3/envs/Jungle

@@ -36,13 +36,7 @@ class Basket:
 
 
     def display_basket(self, coordinates, background):
-        """
-        Affiche le sprite à la position donnée sur le fond.
-        
-        Args:
-            coordinates (tuple): Coordonnées (x, y) où afficher le sprite.
-            background (ndarray): Image de fond sur laquelle afficher le sprite.
-        """
+
         # Charger l'image du sprite
         sprite = cv2.imread(self.sprite_path, cv2.IMREAD_UNCHANGED)  # Inclut le canal alpha si présent
         
@@ -88,15 +82,7 @@ class Basket:
             background[y1:y2, x1:x2] = cropped_sprite
 
     def item_touch_basket(self, coordinates_fruit):
-        """
-        Détermine si un fruit est à récupérer (touche le bord supérieur du panier).
 
-        Args:
-            coordinates_fruit (tuple): Les coordonnées (x, y) du fruit.
-
-        Returns:
-            bool: True si le fruit touche le bord supérieur du panier, False sinon.
-        """
         # Charger l'image du sprite
         sprite = cv2.imread(self.sprite_path, cv2.IMREAD_UNCHANGED)  # Inclut le canal alpha si présent
 

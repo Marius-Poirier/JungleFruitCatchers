@@ -42,40 +42,40 @@ class Game:
     def display(self, frame):
         self.nouvelle_pos()
         for item in self.items_in_game:
-            # Récupérer la taille de l'image de superposition
+            # Taille de l'image de superposition
             overlay_h, overlay_w = int(self.height / 13), int(self.width / 13)
 
-            # Redimensionner l'image de l'item avec alpha
+            # Redimensionner l'image de l'item
             sprite = cv2.resize(item.sprite, (overlay_w, overlay_h), interpolation=cv2.INTER_AREA)
 
             # Récupérer les coordonnées de l'item
             y_offset, x_offset = item.coordinates[0], item.coordinates[1]
 
             # Ajuster les dimensions si elles dépassent les limites
-            if y_offset + overlay_h > frame.shape[0]:
-                overlay_h = frame.shape[0] - y_offset
-                sprite = sprite[:overlay_h, :]
-            if x_offset + overlay_w > frame.shape[1]:
-                overlay_w = frame.shape[1] - x_offset
-                sprite = sprite[:, :overlay_w]
+            overlay_h = min(overlay_h, frame.shape[0] - y_offset)
+            overlay_w = min(overlay_w, frame.shape[1] - x_offset)
+            sprite = sprite[:overlay_h, :overlay_w]
 
-            # Séparer les canaux BGR et Alpha
-            if sprite.shape[2] == 4:  # Si l'image contient un canal alpha
+            # Vérifier si l'image contient un canal alpha
+            if sprite.shape[2] == 4:  # Image RGBA
                 b, g, r, alpha = cv2.split(sprite)
-                alpha = alpha / 255.0  # Normaliser l'alpha entre 0 et 1
 
-                # Extraire la région de la frame où on va coller l'image
+                # Normaliser l'alpha entre 0 et 1
+                alpha = alpha / 255.0
+
+                # Extraire la région de la frame où on va appliquer l'image
                 roi = frame[y_offset:y_offset+overlay_h, x_offset:x_offset+overlay_w]
 
-                # Mélange pondéré basé sur alpha
-                for c in range(3):  # Pour chaque canal BGR
-                    roi[:, :, c] = roi[:, :, c] * (1 - alpha) + sprite[:, :, c] * alpha
+                # Appliquer le mélange alpha sur chaque canal
+                for c in range(3):  # B, G, R
+                    roi[:, :, c] = (roi[:, :, c] * (1 - alpha) + sprite[:, :, c] * alpha).astype(frame.dtype)
 
-                # Remettre la région fusionnée dans le frame
+                # Remettre la région fusionnée dans la frame
                 frame[y_offset:y_offset+overlay_h, x_offset:x_offset+overlay_w] = roi
             else:
-                # Si pas de canal alpha, coller simplement l'image
+                # Pas de canal alpha, coller directement l'image
                 frame[y_offset:y_offset+overlay_h, x_offset:x_offset+overlay_w] = sprite
+
 
     def game_loop(self):
         if not self.cap.isOpened():

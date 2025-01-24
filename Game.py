@@ -8,7 +8,7 @@ import time
 
 
 root = tkinter.Tk()
-gamephase = GamePhase()
+
 
 class Game:
 
@@ -26,10 +26,11 @@ class Game:
         self.losing_background = cv2.imread("backgrounds/game_over.JPG")
         self.starting_background = cv2.imread("backgrounds/start_screen.jpg")
         self.basket = Basket((int(self.width/2), self.height))  #coodronees de départ du panier
+        self.game_phase = GamePhase()
     
     def create_items(self): 
         time = self.get_time()
-        if time > self.time_last_fruit_created + gamephase.spawn_speed:
+        if time > self.time_last_fruit_created + self.game_phase.spawn_speed:
             self.time_last_fruit_created = time
             width_item = int(self.width/10)
             heigth_item = int(self.height/10)
@@ -106,6 +107,11 @@ class Game:
         if not self.cap.isOpened():
             print("Erreur : Impossible d'accéder à la caméra.")
             return  # Quitter proprement si la caméra n'est pas accessible
+        
+        # Set the window size to screen dimensions before setting it to fullscreen
+        cv2.namedWindow('game_window', cv2.WINDOW_NORMAL)
+        cv2.resizeWindow('game_window', self.width, self.height)
+        cv2.setWindowProperty('game_window', cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
 
         while True:
             cv2.imshow("game_window", self.starting_background)
@@ -118,7 +124,7 @@ class Game:
                 print("Erreur : Impossible de lire un cadre vidéo.")
                 break
             frame = cv2.flip(frame, 1)
-            frame = cv2.resize(frame,(self.width,self.height))
+            frame = cv2.resize(frame, (self.width, self.height))
             # Conversion de l'image en format RGB pour Mediapipe
             rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 
@@ -128,10 +134,20 @@ class Game:
             # Afficher les items
             self.create_items()
             self.display(frame)
-            cv2.putText(img = frame,text = f"score:{str(self.score)}",org = (0, int(self.height - self.height/1.1)),fontFace = cv2.FONT_HERSHEY_DUPLEX,fontScale = 3.0,color = (125, 246, 55),thickness = 10)
-            if basket_position != False:
-                self.basket.display_basket(basket_position, frame)
+
+            cv2.putText(img=frame, text=f"score:{str(self.score)}", org=(0, int(self.height - self.height / 1.1)),
+                        fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=3.0, color=(0, 100, 0), thickness=10)
             
+            cv2.putText(img=frame, text=f"lifes:{str(self.lifes)}", org=(int(self.width - self.width / 6), int(self.height - self.height / 1.1)),
+                        fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=3.0, color=(0, 100, 0), thickness=10)
+            
+            if self.game_phase.nom != "normal" and (self.get_time() - int(self.get_time())) < 0.5:
+                cv2.putText(img=frame, text=f"{str(self.game_phase.nom)}", org=(int(self.width - self.width / 2), int(self.height - self.height / 1.1)),
+                        fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=3.0, color=(139,0,0), thickness=10)
+                
+            if basket_position:
+                self.basket.display_basket(basket_position, frame)
+
             # Afficher la vidéo
             cv2.imshow('game_window', frame)
 

@@ -23,7 +23,7 @@ class GamePhase:
     def speeded_up(self):
         self.spawn_rate = [0.4,0.4,0.15,0.05]
         self.speed = 14
-        self.spawn_speed = 2.0
+        self.spawn_speed = 0.5
         self.name = "speeded up"
 
 

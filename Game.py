@@ -6,9 +6,7 @@ import random
 import tkinter
 import time
 
-
 root = tkinter.Tk()
-
 
 class Game:
 
@@ -27,10 +25,12 @@ class Game:
         self.starting_background = cv2.imread("backgrounds/start_screen.jpg")
         self.basket = Basket((int(self.width/2), self.height))  #coodronees de départ du panier
         self.game_phase = GamePhase()
+        self.acceleration = 1.0
     
     def create_items(self): 
         time = self.get_time()
-        if time > self.time_last_fruit_created + self.game_phase.spawn_speed:
+        if time > self.time_last_fruit_created + (self.game_phase.spawn_speed /self.acceleration)*1.6:
+            print(time,int(self.acceleration))
             self.time_last_fruit_created = time
             width_item = int(self.width/10)
             heigth_item = int(self.height/10)
@@ -41,12 +41,12 @@ class Game:
             self.items_in_game.append(Item(chosen_pos, chosen_element,("sprites/" + chosen_element + ".png"),(width_item, heigth_item)))
     
     def get_time(self):
-            return time.perf_counter() - start_time
+            return time.perf_counter() - self.start_time
 
     def nouvelle_pos(self):
         indices_to_remove = []
         for i, item in enumerate(self.items_in_game):
-            new_coordinates = item.coordinates[0] + 1* self.game_phase.speed
+            new_coordinates = int((item.coordinates[0] + 1* self.game_phase.speed * self.acceleration))
             if new_coordinates > self.height - int(self.height/13):
                 # self.items_in_game.pop(i)
                 indices_to_remove.append(i)
@@ -118,7 +118,10 @@ class Game:
             if cv2.waitKey(1) & 0xFF == ord('p'):
                 break
 
+        self.start_time = time.perf_counter()
+
         while self.lifes > 0:
+            self.acceleration = (self.get_time()/5) +1
             ret, frame = self.cap.read()
             if not ret:
                 print("Erreur : Impossible de lire un cadre vidéo.")
@@ -141,9 +144,9 @@ class Game:
             cv2.putText(img=frame, text=f"lifes:{str(self.lifes)}", org=(int(self.width - self.width / 6), int(self.height - self.height / 1.1)),
                         fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=3.0, color=(0, 100, 0), thickness=10)
             
-            if self.game_phase.nom != "normal" and (self.get_time() - int(self.get_time())) < 0.5:
-                cv2.putText(img=frame, text=f"{str(self.game_phase.nom)}", org=(int(self.width - self.width / 2), int(self.height - self.height / 1.1)),
-                        fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=3.0, color=(139,0,0), thickness=10)
+            if self.game_phase.name == "normal" and (self.get_time() - int(self.get_time())) < 0.5:
+                cv2.putText(img=frame, text=f"{str(self.game_phase.name)}", org=(int(self.width - self.width / 1.7), int(self.height - self.height / 1.1)),
+                        fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=3.0, color=(0,0,139), thickness=10)
                 
             if basket_position:
                 self.basket.display_basket(basket_position, frame)
@@ -167,5 +170,4 @@ class Game:
 
 # Lancer le jeu
 partie = Game()
-start_time = time.perf_counter()
 partie.game_loop()

@@ -4,9 +4,13 @@ from Basket import Basket
 from Game_phase import GamePhase
 import random
 import tkinter
+import time
+
 
 root = tkinter.Tk()
 basket = Basket()
+gamephase = GamePhase()
+
 class Game:
 
     def __init__(self):
@@ -18,15 +22,20 @@ class Game:
         self.width = root.winfo_screenwidth()
         self.height = root.winfo_screenheight()
         self.nb_fruits_catched = 0
+        self.time_last_fruit_created = 0.0
     
     def create_items(self): 
-        width_item = int(self.width/13)
-        heigth_item = int(self.height/13)
-        possible_positions = [[0, i] for i in range(int(width_item/2 + 1), self.width-width_item)]  # Générer des positions possibles
-        elements = ["apple", "pear", "bomb", "super_bomb"]
-        chosen_element = random.choices(elements, weights=self.game_phase.spawn_rate, k=1)[0]
-        chosen_pos = list(map(int, random.choices(possible_positions, k=1)[0]))
-        self.items_in_game.append(Item(chosen_pos, chosen_element,("sprites/" + chosen_element + ".png"),(width_item, heigth_item)))
+        time = self.get_time()
+        if time > self.time_last_fruit_created + gamephase.spawn_speed:
+            self.time_last_fruit_created = time
+            print(time)
+            width_item = int(self.width/13)
+            heigth_item = int(self.height/13)
+            possible_positions = [[0, i] for i in range(int(width_item/2 + 1), self.width-width_item)]  # Générer des positions possibles
+            elements = ["apple", "pear", "bomb", "super_bomb"]
+            chosen_element = random.choices(elements, weights=self.game_phase.spawn_rate, k=1)[0]
+            chosen_pos = list(map(int, random.choices(possible_positions, k=1)[0]))
+            self.items_in_game.append(Item(chosen_pos, chosen_element,("sprites/" + chosen_element + ".png"),(width_item, heigth_item)))
 
     def nouvelle_pos(self):
         indices_to_remove = []
@@ -116,8 +125,11 @@ class Game:
         # Libérer les ressources après la boucle
         self.cap.release()
         cv2.destroyAllWindows()
-
+        
+    def get_time(self):
+            return time.perf_counter() - start_time
 
 # Lancer le jeu
 partie = Game()
+start_time = time.perf_counter()
 partie.game_loop()

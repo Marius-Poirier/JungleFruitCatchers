@@ -21,20 +21,27 @@ class Game:
         self.items_in_game = []
         self.width = root.winfo_screenwidth()
         self.height = root.winfo_screenheight()
-        self.nb_fruits_catched = 0
+        self.score = 0
+        self.lifes = 3
         self.time_last_fruit_created = 0.0
+        self.losing_background = cv2.imread("backgrounds/game_over.JPG")
+        self.starting_background = cv2.imread("backgrounds/start_screen.jpg")
+
     
     def create_items(self): 
         time = self.get_time()
         if time > self.time_last_fruit_created + gamephase.spawn_speed:
             self.time_last_fruit_created = time
-            width_item = int(self.width/7)
-            heigth_item = int(self.height/7)
+            width_item = int(self.width/10)
+            heigth_item = int(self.height/10)
             possible_positions = [[0, i] for i in range(0, self.width-width_item)]  # Générer des positions possibles
             elements = ["apple", "pear", "bomb", "super_bomb"]
             chosen_element = random.choices(elements, weights=self.game_phase.spawn_rate, k=1)[0]
             chosen_pos = list(map(int, random.choices(possible_positions, k=1)[0]))
             self.items_in_game.append(Item(chosen_pos, chosen_element,("sprites/" + chosen_element + ".png"),(width_item, heigth_item)))
+    
+    def get_time(self):
+            return time.perf_counter() - start_time
 
     def nouvelle_pos(self):
         indices_to_remove = []
@@ -47,8 +54,15 @@ class Game:
                 self.items_in_game[i].coordinates[0] = new_coordinates
             if Basket.item_touch_basket(basket,self.items_in_game[i].coordinates):
                 indices_to_remove.append(i)
-                self.nb_fruits_catched += 1
-                print(self.nb_fruits_catched)
+                if item.nom == "apple":
+                    self.score += 100
+                if item.nom == "pear":
+                    self.score += 200
+                if item.nom == "bomb":
+                    self.lifes -= 1
+                if item.nom == "super_bomb":
+                    self.lifes -= 2  
+                print("score :",self.score, "lifes :", self.lifes)         
         for i in indices_to_remove:
             self.items_in_game.pop(i)
 
@@ -56,7 +70,7 @@ class Game:
         self.nouvelle_pos()
         for item in self.items_in_game:
             # Taille de l'image de superposition
-            overlay_h, overlay_w = int(self.height / 7), int(self.width / 7)
+            overlay_h, overlay_w = int(self.height / 10), int(self.width / 10)
 
             # Redimensionner l'image de l'item
             sprite = cv2.resize(item.sprite, (overlay_w, overlay_h), interpolation=cv2.INTER_AREA)
@@ -95,6 +109,11 @@ class Game:
             return  # Quitter proprement si la caméra n'est pas accessible
 
         while True:
+            cv2.imshow("game_window", self.starting_background)
+            if cv2.waitKey(1) & 0xFF == ord('p'):
+                break
+
+        while self.lifes > 0:
             ret, frame = self.cap.read()
             if not ret:
                 print("Erreur : Impossible de lire un cadre vidéo.")
@@ -122,10 +141,13 @@ class Game:
 
         # Libérer les ressources après la boucle
         self.cap.release()
+
+        while True:
+            cv2.imshow("game_window", self.losing_background)
+            if cv2.waitKey(1) & 0xFF == ord('q'):
+                break
+
         cv2.destroyAllWindows()
-        
-    def get_time(self):
-            return time.perf_counter() - start_time
 
 # Lancer le jeu
 partie = Game()

@@ -128,7 +128,7 @@ class Game:
             # Afficher les items
             self.create_items()
             self.display(frame)
-            cv2.putText(img = frame,text = f"score : {str(self.score)}",org = (200, 200),fontFace = cv2.FONT_HERSHEY_DUPLEX,fontScale = 3.0,color = (125, 246, 55),thickness = 10)
+            cv2.putText(img = frame,text = f"score:{str(self.score)}",org = (0, int(self.height - self.height/1.1)),fontFace = cv2.FONT_HERSHEY_DUPLEX,fontScale = 3.0,color = (125, 246, 55),thickness = 10)
             if basket_position != False:
                 self.basket.display_basket(basket_position, frame)
             

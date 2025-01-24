@@ -52,7 +52,7 @@ class Game:
                 indices_to_remove.append(i)
             else:
                 self.items_in_game[i].coordinates[0] = new_coordinates
-            if Basket.item_touch_basket(self.basket,self.items_in_game[i].coordinates):
+            if Basket.item_touch_basket(self.basket,self.items_in_game[i].coordinates,self.acceleration):
                 indices_to_remove.append(i)
                 if item.nom == "apple":
                     self.score += 100
@@ -121,7 +121,7 @@ class Game:
         self.start_time = time.perf_counter()
 
         while self.lifes > 0:
-            self.acceleration = (self.get_time()/5) +1
+            self.acceleration = (self.get_time()/20) +1
             ret, frame = self.cap.read()
             if not ret:
                 print("Erreur : Impossible de lire un cadre vidéo.")

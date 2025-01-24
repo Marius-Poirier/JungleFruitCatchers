@@ -105,7 +105,7 @@ class Basket:
         x_fruit, y_fruit = coordinates_fruit[1],coordinates_fruit[0]
 
         # Vérifier si le fruit touche le bord supérieur du panier
-        if x1 <= x_fruit <= x2 and int(1.5*(y1 - gamephase.speed*acceleration)) <= y_fruit <= int(1.5*(y1 + gamephase.speed*acceleration)) :
+        if x1 <= x_fruit <= x2 and int((y1 - 1.5 * gamephase.speed*acceleration)) <= y_fruit <= int((y1 + 1.5 * gamephase.speed*acceleration)) :
             return True
         return False
 

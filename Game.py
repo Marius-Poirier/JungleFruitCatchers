@@ -109,11 +109,11 @@ class Game:
 
             # Dessiner le panier
             basket_position = panier1.get_position_basket(frame=frame, rgb_frame=rgb_frame)
-
             # Afficher les items
             self.create_items()
             self.display(frame)
-            basket.display_basket(basket_position, frame)
+            if basket_position != False:
+                basket.display_basket(basket_position, frame)
 
             # Afficher la vidéo
             cv2.imshow('game_window', frame)

@@ -33,7 +33,7 @@ class Basket:
                 self.position = (x_pixel,y_pixel)
                 return self.position #Retourne la position actuelle du centre du panier
         else:
-            return (0, 0)
+            return False
 
 
     def display_basket(self, coordinates, background):

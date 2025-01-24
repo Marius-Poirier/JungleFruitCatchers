@@ -8,7 +8,6 @@ import time
 
 
 root = tkinter.Tk()
-basket = Basket()
 gamephase = GamePhase()
 
 class Game:
@@ -26,7 +25,7 @@ class Game:
         self.time_last_fruit_created = 0.0
         self.losing_background = cv2.imread("backgrounds/game_over.JPG")
         self.starting_background = cv2.imread("backgrounds/start_screen.jpg")
-
+        self.basket = Basket((int(self.width/2), self.height))  #coodronees de départ du panier
     
     def create_items(self): 
         time = self.get_time()
@@ -52,7 +51,7 @@ class Game:
                 indices_to_remove.append(i)
             else:
                 self.items_in_game[i].coordinates[0] = new_coordinates
-            if Basket.item_touch_basket(basket,self.items_in_game[i].coordinates):
+            if Basket.item_touch_basket(self.basket,self.items_in_game[i].coordinates):
                 indices_to_remove.append(i)
                 if item.nom == "apple":
                     self.score += 100
@@ -124,14 +123,15 @@ class Game:
             rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 
             # Dessiner le panier
-            basket_position = basket.get_position_basket(frame=frame, rgb_frame=rgb_frame)
+            basket_position = self.basket.get_position_basket(frame=frame, rgb_frame=rgb_frame)
 
             # Afficher les items
             self.create_items()
             self.display(frame)
+            cv2.putText(img = frame,text = f"score : {str(self.score)}",org = (200, 200),fontFace = cv2.FONT_HERSHEY_DUPLEX,fontScale = 3.0,color = (125, 246, 55),thickness = 10)
             if basket_position != False:
-                basket.display_basket(basket_position, frame)
-
+                self.basket.display_basket(basket_position, frame)
+            
             # Afficher la vidéo
             cv2.imshow('game_window', frame)
 

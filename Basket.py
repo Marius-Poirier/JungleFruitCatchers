@@ -4,9 +4,9 @@ from Game_phase import GamePhase
 
 gamephase = GamePhase()
 class Basket:
-    def __init__(self):
+    def __init__(self, position):
         self.sprite_path = "sprites/basket.png"
-        self.position = (0, 0)
+        self.position = position
         self.mp_hands = mp.solutions.hands
         self.mp_drawing = mp.solutions.drawing_utils
         self.hands = self.mp_hands.Hands(
@@ -33,7 +33,7 @@ class Basket:
                 self.position = (x_pixel,y_pixel)
                 return self.position #Retourne la position actuelle du centre du panier
         else:
-            return False
+            return self.position
 
 
     def display_basket(self, coordinates, background):

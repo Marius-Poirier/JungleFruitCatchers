@@ -82,7 +82,7 @@ class Basket:
             # Si pas de canal alpha, copier directement l'image
             background[y1:y2, x1:x2] = cropped_sprite
 
-    def item_touch_basket(self, coordinates_fruit):
+    def item_touch_basket(self, coordinates_fruit, acceleration):
 
         # Charger l'image du sprite
         sprite = cv2.imread(self.sprite_path, cv2.IMREAD_UNCHANGED)  # Inclut le canal alpha si présent
@@ -105,7 +105,7 @@ class Basket:
         x_fruit, y_fruit = coordinates_fruit[1],coordinates_fruit[0]
 
         # Vérifier si le fruit touche le bord supérieur du panier
-        if x1 <= x_fruit <= x2 and y1 - gamephase.speed <= y_fruit <= y1 + gamephase.speed :
+        if x1 <= x_fruit <= x2 and int(1.5*(y1 - gamephase.speed*acceleration)) <= y_fruit <= int(1.5*(y1 + gamephase.speed*acceleration)) :
             return True
         return False
 

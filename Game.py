@@ -30,7 +30,6 @@ class Game:
             self.time_last_fruit_created = time
             width_item = int(self.width/7)
             heigth_item = int(self.height/7)
-            print(width_item,heigth_item)
             possible_positions = [[0, i] for i in range(0, self.width-width_item)]  # Générer des positions possibles
             elements = ["apple", "pear", "bomb", "super_bomb"]
             chosen_element = random.choices(elements, weights=self.game_phase.spawn_rate, k=1)[0]
@@ -95,8 +94,6 @@ class Game:
             print("Erreur : Impossible d'accéder à la caméra.")
             return  # Quitter proprement si la caméra n'est pas accessible
 
-        panier1 = Basket()
-
         while True:
             ret, frame = self.cap.read()
             if not ret:
@@ -108,7 +105,8 @@ class Game:
             rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 
             # Dessiner le panier
-            basket_position = panier1.get_position_basket(frame=frame, rgb_frame=rgb_frame)
+            basket_position = basket.get_position_basket(frame=frame, rgb_frame=rgb_frame)
+
             # Afficher les items
             self.create_items()
             self.display(frame)

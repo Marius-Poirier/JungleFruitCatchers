@@ -6,7 +6,7 @@ import random
 import tkinter
 
 root = tkinter.Tk()
-
+basket = Basket()
 class Game:
 
     def __init__(self):
@@ -17,6 +17,7 @@ class Game:
         self.items_in_game = []
         self.width = root.winfo_screenwidth()
         self.height = root.winfo_screenheight()
+        self.nb_fruits_catched = 0
     
     def create_items(self): 
         width_item = int(self.width/13)
@@ -36,6 +37,10 @@ class Game:
                 indices_to_remove.append(i)
             else:
                 self.items_in_game[i].coordinates[0] = new_coordinates
+            if Basket.item_touch_basket(basket,self.items_in_game[i].coordinates):
+                indices_to_remove.append(i)
+                self.nb_fruits_catched += 1
+                print(self.nb_fruits_catched)
         for i in indices_to_remove:
             self.items_in_game.pop(i)
 
@@ -76,7 +81,6 @@ class Game:
                 # Pas de canal alpha, coller directement l'image
                 frame[y_offset:y_offset+overlay_h, x_offset:x_offset+overlay_w] = sprite
 
-
     def game_loop(self):
         if not self.cap.isOpened():
             print("Erreur : Impossible d'accéder à la caméra.")
@@ -96,11 +100,11 @@ class Game:
 
             # Dessiner le panier
             basket_position = panier1.get_position_basket(frame=frame, rgb_frame=rgb_frame)
-            cv2.circle(frame, basket_position, 10, (0, 255, 0), -1)
 
             # Afficher les items
             self.create_items()
             self.display(frame)
+            basket.display_basket(basket_position, frame)
 
             # Afficher la vidéo
             cv2.imshow('game_window', frame)

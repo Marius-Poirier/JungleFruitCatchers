@@ -2,9 +2,10 @@ import cv2
 import mediapipe as mp
 from Game_phase import GamePhase
 
+gamephase = GamePhase()
 class Basket:
     def __init__(self):
-        self.sprite_path = "images/basket.png"
+        self.sprite_path = "sprites/basket.png"
         self.position = (0, 0)
         self.mp_hands = mp.solutions.hands
         self.mp_drawing = mp.solutions.drawing_utils
@@ -101,10 +102,10 @@ class Basket:
         x2 = x1 + sprite_w
 
         # Coordonnées du fruit
-        x_fruit, y_fruit = coordinates_fruit
+        x_fruit, y_fruit = coordinates_fruit[1],coordinates_fruit[0]
 
         # Vérifier si le fruit touche le bord supérieur du panier
-        if x1 <= x_fruit <= x2 and y1 - GamePhase.speed <= y_fruit <= y1 + GamePhase.speed :
+        if x1 <= x_fruit <= x2 and y1 - gamephase.speed <= y_fruit <= y1 + gamephase.speed :
             return True
         return False
 

@@ -3,6 +3,7 @@ import cv2
 class Item:
 
     def __init__(self, coordinates, nom, path, size):
+        print("tiem size :", size)
         self.coordinates = coordinates  # Height is in the first position
         self.nom = nom
         self.path = path

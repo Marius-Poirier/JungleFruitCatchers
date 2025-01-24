@@ -28,10 +28,10 @@ class Game:
         time = self.get_time()
         if time > self.time_last_fruit_created + gamephase.spawn_speed:
             self.time_last_fruit_created = time
-            print(time)
-            width_item = int(self.width/13)
-            heigth_item = int(self.height/13)
-            possible_positions = [[0, i] for i in range(int(width_item/2 + 1), self.width-width_item)]  # Générer des positions possibles
+            width_item = int(self.width/7)
+            heigth_item = int(self.height/7)
+            print(width_item,heigth_item)
+            possible_positions = [[0, i] for i in range(0, self.width-width_item)]  # Générer des positions possibles
             elements = ["apple", "pear", "bomb", "super_bomb"]
             chosen_element = random.choices(elements, weights=self.game_phase.spawn_rate, k=1)[0]
             chosen_pos = list(map(int, random.choices(possible_positions, k=1)[0]))
@@ -57,7 +57,7 @@ class Game:
         self.nouvelle_pos()
         for item in self.items_in_game:
             # Taille de l'image de superposition
-            overlay_h, overlay_w = int(self.height / 13), int(self.width / 13)
+            overlay_h, overlay_w = int(self.height / 7), int(self.width / 7)
 
             # Redimensionner l'image de l'item
             sprite = cv2.resize(item.sprite, (overlay_w, overlay_h), interpolation=cv2.INTER_AREA)

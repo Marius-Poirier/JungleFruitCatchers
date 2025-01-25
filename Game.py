@@ -13,8 +13,6 @@ class Game:
 
     def __init__(self):
         self.cap = cv2.VideoCapture(0)  # Initialise la capture vidéo
-        cv2.namedWindow('game_window',cv2.WND_PROP_FULLSCREEN)
-        cv2.setWindowProperty('game_window', cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
         self.game_phase = GamePhase()
         self.items_in_game = []
         self.width = root.winfo_screenwidth()
@@ -110,16 +108,6 @@ class Game:
         if not self.cap.isOpened():
             print("Erreur : Impossible d'accéder à la caméra.")
             return  # Quitter proprement si la caméra n'est pas accessible
-        
-        # Set the window size to screen dimensions before setting it to fullscreen
-        cv2.namedWindow('game_window', cv2.WINDOW_NORMAL)
-        cv2.resizeWindow('game_window', self.width, self.height)
-        cv2.setWindowProperty('game_window', cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
-
-        while True:
-            cv2.imshow("game_window", self.starting_background)
-            if cv2.waitKey(1) & 0xFF == ord('p'):
-                break
 
         self.start_time = time.perf_counter()
 
@@ -155,12 +143,11 @@ class Game:
                 self.basket.display_basket(basket_position, frame)
 
             # Afficher la vidéo
-            cv2.imshow('game_window', frame)
+            cv2.imshow('Jungle_Fruit_Catchers', frame)
 
             # Quitter avec la touche 'q'
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
-
         # Libérer les ressources après la boucle
         self.cap.release()
 

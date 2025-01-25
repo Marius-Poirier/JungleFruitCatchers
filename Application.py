@@ -15,6 +15,7 @@ class Application:
         self.losing_background = cv2.imread("backgrounds/game_over.JPG")
         self.leaderboard = Leaderboard()
         self.last_score = 0
+        self.first_time = True
 
     def launch_game(self):
         cv2.namedWindow('Jungle_Fruit_Catchers', cv2.WINDOW_NORMAL)
@@ -24,8 +25,10 @@ class Application:
         self.home_screen()
 
     def home_screen(self):
-        cv2.resizeWindow('Jungle_Fruit_Catchers', self.width, self.height)
-        cv2.setWindowProperty('Jungle_Fruit_Catchers', cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
+        if self.first_time:
+            cv2.resizeWindow('Jungle_Fruit_Catchers', self.width, self.height)
+            cv2.setWindowProperty('Jungle_Fruit_Catchers', cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
+            self.first_time = False
         while True:
             cv2.imshow("Jungle_Fruit_Catchers", self.starting_background)
             key = cv2.waitKey(50) & 0xFF

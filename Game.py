@@ -23,6 +23,7 @@ class Game:
         self.time_last_fruit_created = 0.0
         self.losing_background = cv2.imread("backgrounds/game_over.JPG")
         self.starting_background = cv2.imread("backgrounds/start_screen.jpg")
+        self.leaderboard_background = cv2.imread("backgrounds/leaderboard.jpg")
         self.basket = Basket((int(self.width/2), self.height))  #coodronees de départ du panier
         self.game_phase = GamePhase()
         self.acceleration = 1.0
@@ -164,6 +165,11 @@ class Game:
         while True:
             cv2.imshow("game_window", self.losing_background)
             if cv2.waitKey(1) & 0xFF == ord('q'):
+                break
+
+        while True:
+            cv2.imshow("game_window", self.)
+            if cv2.waitKey(1) & 0xFF == ord('p'):
                 break
 
         cv2.destroyAllWindows()

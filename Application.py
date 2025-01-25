@@ -83,7 +83,7 @@ class Application:
 
     def leaderboard_screen(self):
         self.leaderboard.display_leaderboard()
-
+        
 
     def close(self):
         """Fermer toutes les fenêtres et libérer les ressources."""

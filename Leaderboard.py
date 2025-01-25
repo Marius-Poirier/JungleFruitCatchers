@@ -60,3 +60,6 @@ class Leaderboard:
             elif key == ord('q'):  # Quitter l'application
                 cv2.destroyAllWindows()
                 break
+            elif key == ord('p'):  # Lancer la partie
+                application.play_game()
+                break

@@ -2,6 +2,7 @@ import cv2
 import tkinter
 from Game import Game
 from Leaderboard import Leaderboard
+
 root = tkinter.Tk()
 
 class Application:
@@ -13,6 +14,7 @@ class Application:
         # Chargement des images
         self.starting_background = cv2.imread("backgrounds/start_screen.jpg")
         self.losing_background = cv2.imread("backgrounds/game_over.JPG")
+        self.losing_background_name = cv2.imread("backgrounds/game_over_name.JPG")
         self.leaderboard = Leaderboard()
         self.last_score = 0
         self.first_time = True
@@ -50,15 +52,18 @@ class Application:
 
 
     def game_over_screen(self):
+        cv2.imshow("Jungle_Fruit_Catchers", self.losing_background)
+        cv2.waitKey(1500)
         player_name = ""
         while True:
-            display_image = self.losing_background.copy()
+            display_image = self.losing_background_name.copy()
             cv2.putText(display_image, f"Enter your name: {player_name}", (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
             cv2.imshow("Jungle_Fruit_Catchers", display_image)
             
             key = cv2.waitKey(50) & 0xFF
             if key == 13:  # Enter key
                 self.leaderboard.add_score(player_name, self.last_score)
+                self.play_game()
                 break
             elif key == 8:  # Backspace key
                 player_name = player_name[:-1]

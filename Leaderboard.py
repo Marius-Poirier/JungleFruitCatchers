@@ -1,18 +1,21 @@
 import cv2
-
+import API_Raspberry as API
 
 
 class Leaderboard:
     def __init__(self):
-        self.scores = []
         self.leaderboard_background = cv2.imread("backgrounds/leaderboard.JPG")
 
     def add_score(self, player_name, score):
-        self.scores.append({'player': player_name, 'score': score})
-        self.scores = sorted(self.scores, key=lambda x: x['score'], reverse=True)
+        API.dweet_for("scores",{'player': player_name, 'score': score})
 
     def get_top_players(self, n):
-        return self.scores[:n]
+        top = []
+        scores = API.get_data("scores")
+        for key in scores:
+            top.append({'player': scores[key]['player'], 'score': scores[key]['score']})
+        top = sorted(top, key=lambda x: x['score'], reverse=True)
+        return top[:n]
     
     def display_leaderboard(self):
         from Application import Application
@@ -21,6 +24,7 @@ class Leaderboard:
             # Créer une copie de l'image du leaderboard
             leaderboard_copy = self.leaderboard_background.copy()
             y_position = int(application.height / 2.3)  # Position de départ verticale
+            x_position = int(application.width / 2.2)  # Position de départ horizontale
             top_players = self.get_top_players(4)
 
             # Dessiner les scores sur l'image
@@ -28,7 +32,7 @@ class Leaderboard:
                 # Dessin du texte en surbrillance blanche
                 cv2.putText(img=leaderboard_copy, 
                             text=f"{player['player']}: {player['score']}", 
-                            org=(int(application.width / 4.3), y_position),
+                            org=(int(x_position), y_position),
                             fontFace=cv2.FONT_HERSHEY_DUPLEX, 
                             fontScale=4, 
                             color=(255, 255, 255),
@@ -37,7 +41,7 @@ class Leaderboard:
                 # Dessin du texte principal
                 cv2.putText(img=leaderboard_copy, 
                             text=f"{player['player']}: {player['score']}", 
-                            org=(int(application.width / 4.3), y_position),
+                            org=(int(x_position), y_position),
                             fontFace=cv2.FONT_HERSHEY_DUPLEX, 
                             fontScale=4, 
                             color=(160, 0, 150),

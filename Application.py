@@ -45,9 +45,6 @@ class Application:
     def play_game(self):
         game = Game()
         game.game_loop()
-        self.leaderboard.add_score('Alice', 150)
-        self.leaderboard.add_score('Bob', 200)
-        self.leaderboard.add_score('Charlie', 100)
         self.last_score = game.score
         self.game_over_screen()
 

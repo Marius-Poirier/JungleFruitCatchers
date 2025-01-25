@@ -2,7 +2,6 @@ import cv2
 from Items import Item
 from Basket import Basket
 from Game_phase import GamePhase
-from Leaderboard import Leaderboard
 import random
 import tkinter
 import time
@@ -22,11 +21,9 @@ class Game:
         self.time_last_fruit_created = 0.0
         self.losing_background = cv2.imread("backgrounds/game_over.JPG")
         self.starting_background = cv2.imread("backgrounds/start_screen.jpg")
-        self.leaderboard_background = cv2.imread("backgrounds/leaderboard.JPG")
         self.basket = Basket((int(self.width/2), self.height))  #coodronees de départ du panier
         self.game_phase = GamePhase()
         self.acceleration = 1.0
-        self.leaderboard = Leaderboard()
     
     def create_items(self): 
         time = self.get_time()
@@ -150,54 +147,3 @@ class Game:
                 break
         # Libérer les ressources après la boucle
         self.cap.release()
-
-        # Affichage après la fin du jeu
-        self.leaderboard.add_score("Marius", self.score)
-        self.leaderboard.add_score("Alice", 150)
-        self.leaderboard.add_score("Bob", 200)
-        self.leaderboard.add_score("Charlie", 10000)
-        top_players = self.leaderboard.get_top_players(4)  # Obtenir les 4 meilleurs scores
-
-        while True:
-            # Affichage de l'écran de défaite
-            losing_background_copy = self.losing_background.copy()
-            cv2.imshow("game_window", losing_background_copy)
-            if cv2.waitKey(1) & 0xFF == ord('p'):  # Passez à l'écran suivant avec 'p'
-                break
-
-        while True:
-            # Affichage du leaderboard
-            leaderboard_copy = self.leaderboard_background.copy()
-            y_position = int(self.height / 2.3)  # Position de départ verticale
-
-            for player in top_players:
-            # Draw white outline
-                cv2.putText(img=leaderboard_copy, 
-                            text=f"{player['player']}: {player['score']}", 
-                            org=(int(self.width / 4.3), y_position),
-                            fontFace=cv2.FONT_HERSHEY_DUPLEX, 
-                            fontScale=4, 
-                            color=(255, 255, 255),
-                            thickness=10)
-
-                # Draw main text
-                cv2.putText(img=leaderboard_copy, 
-                            text=f"{player['player']}: {player['score']}", 
-                            org=(int(self.width / 4.3), y_position),
-                            fontFace=cv2.FONT_HERSHEY_DUPLEX, 
-                            fontScale=4, 
-                            color=(160, 0, 150),
-                            thickness=3)  
-
-                y_position += 270  # Espacement entre les lignes
-
-            cv2.imshow("game_window", leaderboard_copy)
-            if cv2.waitKey(1) & 0xFF == ord('q'):  # Quitter avec 'q'
-                break
-
-        cv2.destroyAllWindows()
-
-
-# Lancer le jeu
-partie = Game()
-partie.game_loop()

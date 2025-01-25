@@ -57,6 +57,15 @@ class Application:
             cv2.imshow("Jungle_Fruit_Catchers", display_image)
             
             key = cv2.waitKey(50) & 0xFF
+            if key == 13:  # Enter key
+                self.leaderboard.add_score(player_name, self.last_score)
+                break
+            elif key == 8:  # Backspace key
+                player_name = player_name[:-1]
+            elif 32 <= key <= 126 and len(player_name) < 6: # Ajouter le nom du joueur
+                player_name += chr(key)
+            
+            key = cv2.waitKey(50) & 0xFF
             if key == ord('p'):  # Lancer la partie
                 self.play_game()
                 break

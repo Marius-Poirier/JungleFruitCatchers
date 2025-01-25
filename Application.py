@@ -57,7 +57,7 @@ class Application:
         player_name = ""
         while True:
             display_image = self.losing_background_name.copy()
-            cv2.putText(display_image, f"Enter your name: {player_name}", (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
+            cv2.putText(display_image, f"{player_name}", (1200,870), cv2.FONT_HERSHEY_SIMPLEX, 8, (0, 0, 0), 14)
             cv2.imshow("Jungle_Fruit_Catchers", display_image)
             
             key = cv2.waitKey(50) & 0xFF

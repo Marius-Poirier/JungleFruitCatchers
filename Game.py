@@ -139,7 +139,7 @@ class Game:
             cv2.putText(img=frame, text=f"lives:{str(self.lives)}", org=(int(self.width - self.width / 6), int(self.height - self.height / 1.1)),
                         fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=3.0, color=(0, 100, 0), thickness=10)
             
-            if self.game_phase.name == "normal" and (self.get_time() - int(self.get_time())) < 0.5:
+            if self.game_phase.name != "normal" and (self.get_time() - int(self.get_time())) < 0.5:
                 cv2.putText(img=frame, text=f"{str(self.game_phase.name)}", org=(int(self.width - self.width / 1.7), int(self.height - self.height / 1.1)),
                         fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=3.0, color=(0,0,139), thickness=10)
                 

@@ -17,7 +17,7 @@ class Game:
         self.width = root.winfo_screenwidth()
         self.height = root.winfo_screenheight()
         self.score = 0
-        self.lifes = 3
+        self.lives = 3
         self.time_last_fruit_created = 0.0
         self.losing_background = cv2.imread("backgrounds/game_over.JPG")
         self.starting_background = cv2.imread("backgrounds/start_screen.jpg")
@@ -53,14 +53,20 @@ class Game:
             if Basket.item_touch_basket(self.basket,self.items_in_game[i].coordinates,self.acceleration):
                 indices_to_remove.append(i)
                 if item.nom == "apple":
-                    self.score += 100
+                    if self.game_phase.name == "double score" :
+                        self.score += 200
+                    else :
+                        self.score += 100
                 if item.nom == "pear":
-                    self.score += 200
+                    if self.game_phase.name == "double score" :
+                        self.score += 400
+                    else :
+                        self.score += 200
                 if item.nom == "bomb":
-                    self.lifes -= 1
+                    self.lives -= 1
                 if item.nom == "super_bomb":
-                    self.lifes -= 2  
-                print("score :",self.score, "lifes :", self.lifes)         
+                    self.lives -= 2  
+                print("score :",self.score, "lives :", self.lives)         
         for i in indices_to_remove:
             self.items_in_game.pop(i)
 
@@ -108,7 +114,8 @@ class Game:
 
         self.start_time = time.perf_counter()
 
-        while self.lifes > 0:
+        counter = 1
+        while self.lives > 0:
             self.acceleration = (self.get_time()/20) +1
             ret, frame = self.cap.read()
             if not ret:
@@ -129,7 +136,7 @@ class Game:
             cv2.putText(img=frame, text=f"score:{str(self.score)}", org=(0, int(self.height - self.height / 1.1)),
                         fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=3.0, color=(0, 100, 0), thickness=10)
             
-            cv2.putText(img=frame, text=f"lifes:{str(self.lifes)}", org=(int(self.width - self.width / 6), int(self.height - self.height / 1.1)),
+            cv2.putText(img=frame, text=f"lives:{str(self.lives)}", org=(int(self.width - self.width / 6), int(self.height - self.height / 1.1)),
                         fontFace=cv2.FONT_HERSHEY_DUPLEX, fontScale=3.0, color=(0, 100, 0), thickness=10)
             
             if self.game_phase.name == "normal" and (self.get_time() - int(self.get_time())) < 0.5:
@@ -138,6 +145,33 @@ class Game:
                 
             if basket_position:
                 self.basket.display_basket(basket_position, frame)
+
+            # Activer les bonus
+            if self.score >= 5000 and self.score < 8000 and not hasattr(self, 'fruits_rain_activated'):
+                self.game_phase.fruits_rain()
+                self.fruits_rain_activated = True
+
+            elif self.score >= 8000 and hasattr(self, 'fruits_rain_activated'):
+                self.game_phase.normal_phase()
+                delattr(self, 'fruits_rain_activated')
+                
+            elif self.score < 2000 and 30.0<= self.get_time() < 34.0 and not hasattr(self, 'only_bombs_activated'):
+                self.game_phase.only_bombs()
+                self.only_bombs_activated = True
+            
+            elif self.get_time() >= 34.0 and hasattr(self, 'only_bombs_activated'):
+                self.game_phase.double_score()     #Activer le double score si le joueur survit à la pluie de bombes
+                self.double_score_activated = True
+                delattr(self, 'only_bombs_activated')
+            
+            elif self.get_time() >= 44.0 and hasattr(self, 'double_score_activated'):
+                self.game_phase.normal_phase()
+                delattr(self, 'double_score_activated')
+            
+
+            elif self.score >= 10000 * counter :
+                self.lives += 1  # Ajouter une vie supplémentaire
+                counter +=1
 
             # Afficher la vidéo
             cv2.imshow('Jungle_Fruit_Catchers', frame)

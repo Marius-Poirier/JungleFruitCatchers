@@ -147,24 +147,24 @@ class Game:
                 self.basket.display_basket(basket_position, frame)
 
             # Activer les bonus
-            if self.score >= 5000 and self.score < 8000 and not hasattr(self, 'fruits_rain_activated'):
+            if self.score >= 5000 and self.score < 8000 and not hasattr(self, 'fruits_rain_activated') or self.score >= 12000 and self.score < 16000 and not hasattr(self, 'fruits_rain_activated') :
                 self.game_phase.fruits_rain()
                 self.fruits_rain_activated = True
 
-            elif self.score >= 8000 and hasattr(self, 'fruits_rain_activated'):
+            elif self.score >= 8000 and  self.score < 12000 and hasattr(self, 'fruits_rain_activated') or self.score >= 16000 and hasattr(self, 'fruits_rain_activated'):
                 self.game_phase.normal_phase()
                 delattr(self, 'fruits_rain_activated')
                 
-            elif self.score < 2000 and 30.0<= self.get_time() < 34.0 and not hasattr(self, 'only_bombs_activated'):
+            elif self.score < 2000 and 30.0<= self.get_time() < 34.0 and not hasattr(self, 'only_bombs_activated') or self.score < 5000 and 70.0<= self.get_time() < 74.0 and not hasattr(self, 'only_bombs_activated') :
                 self.game_phase.only_bombs()
                 self.only_bombs_activated = True
             
-            elif self.get_time() >= 34.0 and hasattr(self, 'only_bombs_activated'):
+            elif 70.0 > self.get_time() >= 34.0 and hasattr(self, 'only_bombs_activated') or self.get_time() >= 74.0 and hasattr(self, 'only_bombs_activated'):
                 self.game_phase.double_score()     #Activer le double score si le joueur survit à la pluie de bombes
                 self.double_score_activated = True
                 delattr(self, 'only_bombs_activated')
             
-            elif self.get_time() >= 44.0 and hasattr(self, 'double_score_activated'):
+            elif 70.0 > self.get_time() >= 44.0 and hasattr(self, 'double_score_activated') or self.get_time() >= 84.0 and hasattr(self, 'double_score_activated'):
                 self.game_phase.normal_phase()
                 delattr(self, 'double_score_activated')
             

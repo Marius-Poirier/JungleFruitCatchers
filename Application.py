@@ -3,7 +3,6 @@ import tkinter
 from Game import Game
 from Leaderboard import Leaderboard
 import pygame
-import time
 import threading
 
 def play_home_sound():
@@ -11,18 +10,18 @@ def play_home_sound():
     pygame.mixer.init()
 
     # Charger le fichier audio
-    pygame.mixer.music.load("musics/fein.mp3")
+    pygame.mixer.music.load("musics/JungleMusic.mp3")
 
     # Jouer le fichier audio
     pygame.mixer.music.play()
 
 def play_game_sound():
-    # Charger le fichier audio
-    pygame.mixer.music.load("musics/StickTalk.mp3")
-
-    # Jouer le fichier audio
+    pygame.mixer.music.load("musics/JungleMusic.mp3")
     pygame.mixer.music.play()
 
+def play_game_over_sound():
+    pygame.mixer.music.load("musics/JungleMusic.mp3")
+    pygame.mixer.music.play()
 
 root = tkinter.Tk()
 
@@ -36,11 +35,15 @@ class Application:
         self.starting_background = cv2.imread("backgrounds/start_screen.jpg")
         self.losing_background = cv2.imread("backgrounds/game_over.JPG")
         self.losing_background_name = cv2.imread("backgrounds/game_over_name.JPG")
+        self.lore_background = cv2.imread("backgrounds/Lore.jpg")
+        self.game_rules_background = cv2.imread("backgrounds/Regles_du_jeu.jpg")
         self.leaderboard = Leaderboard()
         self.last_score = 0
         self.first_time = True
 
     def launch_game(self):
+        sound_thread = threading.Thread(target=play_home_sound)
+        sound_thread.start()
         cv2.namedWindow('Jungle_Fruit_Catchers', cv2.WINDOW_NORMAL)
         cv2.imshow("Jungle_Fruit_Catchers", self.starting_background)
         cv2.waitKey(20)
@@ -48,16 +51,20 @@ class Application:
         cv2.waitKey(20)
         cv2.setWindowProperty('Jungle_Fruit_Catchers', cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
         cv2.waitKey(20)
+        cv2.imshow("Jungle_Fruit_Catchers", self.starting_background)
+        cv2.waitKey()
+        cv2.imshow("Jungle_Fruit_Catchers", self.lore_background)
+        cv2.waitKey()
+        cv2.imshow("Jungle_Fruit_Catchers", self.game_rules_background)
+        cv2.waitKey()
+        pygame.mixer.music.stop()  # Arrêter le son
+        sound_thread.join()
         self.home_screen()
 
     def home_screen(self):
         # Démarrer le thread pour jouer le son
         sound_thread = threading.Thread(target=play_home_sound)
         sound_thread.start()
-        
-        if self.first_time:
-            cv2.imshow("Jungle_Fruit_Catchers", self.starting_background)
-            self.first_time = False
         
         while True:
             cv2.imshow("Jungle_Fruit_Catchers", self.starting_background)
@@ -98,7 +105,7 @@ class Application:
             cv2.putText(display_image, f"{player_name}", (1200,870), cv2.FONT_HERSHEY_SIMPLEX, 8, (0, 0, 0), 14)
             cv2.imshow("Jungle_Fruit_Catchers", display_image)
             
-            key = cv2.waitKey(150) & 0xFF
+            key = cv2.waitKey(300) & 0xFF
             if key == 13:  # Enter key
                 self.leaderboard.add_score(player_name, self.last_score)
                 self.home_screen()
@@ -120,8 +127,7 @@ class Application:
         self.close()
 
     def leaderboard_screen(self):
-        self.leaderboard.display_leaderboard()
-        
+        pygame.mixer.music.stop()
 
     def close(self):
         """Fermer toutes les fenêtres et libérer les ressources."""

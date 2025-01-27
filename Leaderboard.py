@@ -1,6 +1,17 @@
 import cv2
 import API_Raspberry as API
+import pygame
+import threading
 
+def play_leaderboard_sound():
+    # Initialiser pygame
+    pygame.mixer.init()
+
+    # Charger le fichier audio
+    pygame.mixer.music.load("musics/top1.mp3")
+
+    # Jouer le fichier audio
+    pygame.mixer.music.play()
 
 class Leaderboard:
     def __init__(self):
@@ -20,6 +31,10 @@ class Leaderboard:
     def display_leaderboard(self):
         from Application import Application
         application = Application()
+
+        sound_thread = threading.Thread(target=play_leaderboard_sound)
+        sound_thread.start()
+        
         while True:
             # Créer une copie de l'image du leaderboard
             leaderboard_copy = self.leaderboard_background.copy()
@@ -51,15 +66,21 @@ class Leaderboard:
 
             # Afficher l'image dans la fenêtre principale
             cv2.imshow("Jungle_Fruit_Catchers", leaderboard_copy)
-
+                
             # Quitter le leaderboard si 'q' est pressé
             key = cv2.waitKey(50) & 0xFF
             if key == ord('h'):  # Retourner à l'écran d'accueil   
+                pygame.mixer.music.stop()  # Arrêter le son
+                sound_thread.join()
                 application.home_screen()
                 break
             elif key == ord('q'):  # Quitter l'application
+                pygame.mixer.music.stop()  # Arrêter le son
+                sound_thread.join()
                 cv2.destroyAllWindows()
                 break
             elif key == ord('p'):  # Lancer la partie
+                pygame.mixer.music.stop()  # Arrêter le son
+                sound_thread.join()
                 application.play_game()
                 break

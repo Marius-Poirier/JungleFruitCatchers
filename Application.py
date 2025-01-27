@@ -21,15 +21,17 @@ class Application:
 
     def launch_game(self):
         cv2.namedWindow('Jungle_Fruit_Catchers', cv2.WINDOW_NORMAL)
-        cv2.resizeWindow('Jungle_Fruit_Catchers', self.width, self.height)
-        cv2.setWindowProperty('Jungle_Fruit_Catchers', cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
         cv2.imshow("Jungle_Fruit_Catchers", self.starting_background)
+        cv2.waitKey(20)
+        cv2.resizeWindow('Jungle_Fruit_Catchers', self.width, self.height)
+        cv2.waitKey(20)
+        cv2.setWindowProperty('Jungle_Fruit_Catchers', cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
+        cv2.waitKey(20)
         self.home_screen()
 
     def home_screen(self):
         if self.first_time:
-            cv2.resizeWindow('Jungle_Fruit_Catchers', self.width, self.height)
-            cv2.setWindowProperty('Jungle_Fruit_Catchers', cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
+            cv2.imshow("Jungle_Fruit_Catchers", self.starting_background)
             self.first_time = False
         while True:
             cv2.imshow("Jungle_Fruit_Catchers", self.starting_background)
@@ -60,10 +62,10 @@ class Application:
             cv2.putText(display_image, f"{player_name}", (1200,870), cv2.FONT_HERSHEY_SIMPLEX, 8, (0, 0, 0), 14)
             cv2.imshow("Jungle_Fruit_Catchers", display_image)
             
-            key = cv2.waitKey(50) & 0xFF
+            key = cv2.waitKey(150) & 0xFF
             if key == 13:  # Enter key
                 self.leaderboard.add_score(player_name, self.last_score)
-                self.play_game()
+                self.home_screen()
                 break
             elif key == 8:  # Backspace key
                 player_name = player_name[:-1]

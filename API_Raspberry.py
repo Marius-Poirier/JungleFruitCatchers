@@ -7,7 +7,7 @@ import requests
 
 # base url for all requests
 # Think about modifying the URL to use Raspberry IP address and Raspberry open port
-BASE_URL = "http://127.0.0.1:3000"
+BASE_URL = "http://10.42.0.17:3000"     #mettre 127.0.0.1 pour le localhost
 
 
 class DweepyError(Exception):

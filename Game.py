@@ -28,7 +28,6 @@ class Game:
     def create_items(self): 
         time = self.get_time()
         if time > self.time_last_fruit_created + (self.game_phase.spawn_speed /self.acceleration)*1.6:
-            print(time,int(self.acceleration))
             self.time_last_fruit_created = time
             width_item = int(self.width/10)
             heigth_item = int(self.height/10)
@@ -66,7 +65,6 @@ class Game:
                     self.lives -= 1
                 if item.nom == "super_bomb":
                     self.lives -= 2  
-                print("score :",self.score, "lives :", self.lives)         
         for i in indices_to_remove:
             self.items_in_game.pop(i)
 

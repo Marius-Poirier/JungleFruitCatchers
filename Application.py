@@ -2,6 +2,27 @@ import cv2
 import tkinter
 from Game import Game
 from Leaderboard import Leaderboard
+import pygame
+import time
+import threading
+
+def play_home_sound():
+    # Initialiser pygame
+    pygame.mixer.init()
+
+    # Charger le fichier audio
+    pygame.mixer.music.load("musics/fein.mp3")
+
+    # Jouer le fichier audio
+    pygame.mixer.music.play()
+
+def play_game_sound():
+    # Charger le fichier audio
+    pygame.mixer.music.load("musics/StickTalk.mp3")
+
+    # Jouer le fichier audio
+    pygame.mixer.music.play()
+
 
 root = tkinter.Tk()
 
@@ -30,25 +51,40 @@ class Application:
         self.home_screen()
 
     def home_screen(self):
+        # Démarrer le thread pour jouer le son
+        sound_thread = threading.Thread(target=play_home_sound)
+        sound_thread.start()
+        
         if self.first_time:
             cv2.imshow("Jungle_Fruit_Catchers", self.starting_background)
             self.first_time = False
+        
         while True:
             cv2.imshow("Jungle_Fruit_Catchers", self.starting_background)
             key = cv2.waitKey(50) & 0xFF
             if key == ord('p'):  # Passer à l'écran suivant
+                pygame.mixer.music.stop()  # Arrêter le son
+                sound_thread.join()
                 self.play_game()
                 break
             elif key == ord('q'):  # Quitter l'application
+                pygame.mixer.music.stop()  # Arrêter le son
+                sound_thread.join()
                 break
             elif key == ord('l'):
+                pygame.mixer.music.stop()  # Arrêter le son
+                sound_thread.join()
                 self.leaderboard.display_leaderboard()
                 break
         self.close()
 
     def play_game(self):
+        sound_thread = threading.Thread(target=play_game_sound)
+        sound_thread.start()
         game = Game()
         game.game_loop()
+        pygame.mixer.music.stop()
+        sound_thread.join()
         self.last_score = game.score
         self.game_over_screen()
 
@@ -91,9 +127,8 @@ class Application:
         """Fermer toutes les fenêtres et libérer les ressources."""
         cv2.destroyAllWindows()
 
+
 # Exécuter l'application
 if __name__ == "__main__":
     app = Application()
     app.launch_game()
-
-

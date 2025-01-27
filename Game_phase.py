@@ -21,7 +21,6 @@ class GamePhase:
         self.name = "double score"
 
 
-
     def fruits_rain(self):
         self.spawn_rate = [0.5,0.5,0.0,0.0]
         self.speed = 7

@@ -13,21 +13,43 @@ Le but du jeu est de rattraper des fruits à l'aide d'un panier dirigé par nos 
 
 ## Installation
 
-Lancer le package YAML (conda) pour télécharger les bibliothèques nécessaires au bon déroulement du jeu.
+```{bash}
+cd path/to/your/directory/
+
+git clone git@gitlab.polytech.umontpellier.fr:marius.poirier/jungle_fruits_catchers.git
+cd ./jungle_fruits_catchers/
+
+python -m venv .venv
+python .venv/bin/activate
+
+pip install -r requirements.txt
+``` 
 
 ## Démarrage
 
-Lancer le programme depuis le répertoire du jeu à l'aide de la commande ``python Game.py``
+Lancer le programme depuis le répertoire du jeu à l'aide de la commande ``python Application.py``
 
 ## Fabriqué avec
 
 * [VisualStudioCode](https://code.visualstudio.com/) - IDE
 * [Conda](https://anaconda.org/anaconda/conda) - Environnement de développement
 
-## Contributing
+## Contributions
 
-Cyril Barrelet, Alessandra
+Théo, Cyril Barrelet, Alessandra
+
+## Direction Artistique
+
+* **Marius Poirier** _alias_ [@marius.poirier](https://gitlab.polytech.umontpellier.fr/marius.poirier)
+
+## Bruitages et pistes sonores
+
+ Jungle Tribal Music (NO COPYRIGHT) : https://www.youtube.com/watch?v=U0dqq-CiWDY
+* **Tom Cantillon** _alias_ [@tom.cantillon](https://gitlab.polytech.umontpellier.fr/tom.cantillon)
+* **Marius Poirier** _alias_ [@marius.poirier](https://gitlab.polytech.umontpellier.fr/marius.poirier)
+
 
 ## Auteurs
+
 * **Tom Cantillon** _alias_ [@tom.cantillon](https://gitlab.polytech.umontpellier.fr/tom.cantillon)
 * **Marius Poirier** _alias_ [@marius.poirier](https://gitlab.polytech.umontpellier.fr/marius.poirier)

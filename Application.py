@@ -167,6 +167,7 @@ class Application:
             
             key = cv2.waitKey(300) & 0xFF
             if key == 13:  # Enter key
+                self.leaderboard.add_score(player_name, self.last_score)
                 self.home_screen()
                 break
 

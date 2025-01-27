@@ -24,6 +24,8 @@ class Game:
         self.basket = Basket((int(self.width/2), self.height))  #coodronees de départ du panier
         self.game_phase = GamePhase()
         self.acceleration = 1.0
+        self.nb_bombs = 0
+        self.nb_fruits = 0
     
     def create_items(self): 
         time = self.get_time()
@@ -52,19 +54,23 @@ class Game:
             if Basket.item_touch_basket(self.basket,self.items_in_game[i].coordinates,self.acceleration):
                 indices_to_remove.append(i)
                 if item.nom == "apple":
+                    self.nb_fruits += 1
                     if self.game_phase.name == "double score" :
                         self.score += 200
                     else :
                         self.score += 100
                 if item.nom == "pear":
+                    self.nb_fruits += 1
                     if self.game_phase.name == "double score" :
                         self.score += 400
                     else :
                         self.score += 200
                 if item.nom == "bomb":
                     self.lives -= 1
+                    self.nb_bombs += 1
                 if item.nom == "super_bomb":
                     self.lives -= 2  
+                    self.nb_bombs += 1
         for i in indices_to_remove:
             self.items_in_game.pop(i)
 

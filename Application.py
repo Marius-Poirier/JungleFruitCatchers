@@ -40,6 +40,8 @@ class Application:
         self.leaderboard = Leaderboard()
         self.last_score = 0
         self.first_time = True
+        self.last_nb_bomb = 0
+        self.last_nb_fruits = 0
 
     def launch_game(self):
         sound_thread = threading.Thread(target=play_home_sound)
@@ -93,6 +95,9 @@ class Application:
         pygame.mixer.music.stop()
         sound_thread.join()
         self.last_score = game.score
+        self.last_time = int(game.get_time())
+        self.last_nb_bomb = game.nb_bombs
+        self.last_nb_fruits = game.nb_fruits
         self.game_over_screen()
 
 
@@ -102,19 +107,63 @@ class Application:
         player_name = ""
         while True:
             display_image = self.losing_background_name.copy()
-            cv2.putText(display_image, f"{player_name}", (1200,870), cv2.FONT_HERSHEY_SIMPLEX, 8, (0, 0, 0), 14)
+            
+            # Afficher le nombre de bombes collectées
+            cv2.putText(img=display_image, 
+                        text=f"nb bombs collected: {self.last_nb_bomb}", 
+                        org=(50, 150),
+                        fontFace=cv2.FONT_HERSHEY_DUPLEX, 
+                        fontScale=6, 
+                        color=(0, 0, 0),
+                        thickness=15)
+            cv2.putText(img=display_image, 
+                        text=f"nb bombs collected: {self.last_nb_bomb}", 
+                        org=(50, 150),
+                        fontFace=cv2.FONT_HERSHEY_DUPLEX, 
+                        fontScale=6, 
+                        color=(160, 0, 150),
+                        thickness=3)
+            
+            # Afficher le nombre de fruits collectés
+            cv2.putText(img=display_image, 
+                        text=f"nb fruits collected: {self.last_nb_fruits}", 
+                        org=(50, 300),
+                        fontFace=cv2.FONT_HERSHEY_DUPLEX, 
+                        fontScale=6, 
+                        color=(0, 0, 0),
+                        thickness=15)
+            cv2.putText(img=display_image, 
+                        text=f"nb fruits collected: {self.last_nb_fruits}", 
+                        org=(50, 300),
+                        fontFace=cv2.FONT_HERSHEY_DUPLEX, 
+                        fontScale=6, 
+                        color=(160, 0, 150),
+                        thickness=3)
+            
+            # Afficher le temps écoulé
+            cv2.putText(img=display_image, 
+                        text=f"time elapsed: {self.last_time} s", 
+                        org=(50, 450),
+                        fontFace=cv2.FONT_HERSHEY_DUPLEX, 
+                        fontScale=6, 
+                        color=(0, 0, 0),
+                        thickness=15)
+            cv2.putText(img=display_image, 
+                        text=f"time elapsed: {self.last_time} s", 
+                        org=(50, 450),
+                        fontFace=cv2.FONT_HERSHEY_DUPLEX, 
+                        fontScale=6, 
+                        color=(160, 0, 150),
+                        thickness=3)
+            
+            # Afficher le nom du joueur
+            cv2.putText(display_image, f"{player_name}", (1200, 870), cv2.FONT_HERSHEY_SIMPLEX, 8, (0, 0, 0), 14)
             cv2.imshow("Jungle_Fruit_Catchers", display_image)
             
             key = cv2.waitKey(300) & 0xFF
             if key == 13:  # Enter key
-                self.leaderboard.add_score(player_name, self.last_score)
-                self.home_screen()
                 break
-            elif key == 8:  # Backspace key
-                player_name = player_name[:-1]
-            elif 32 <= key <= 126 and len(player_name) < 6: # Ajouter le nom du joueur
-                player_name += chr(key)
-            
+
             key = cv2.waitKey(50) & 0xFF
             if key == ord('p'):  # Lancer la partie
                 self.play_game()

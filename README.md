@@ -34,13 +34,20 @@ Lancer le programme depuis le répertoire du jeu à l'aide de la commande ``pyth
 * [VisualStudioCode](https://code.visualstudio.com/) - IDE
 * [Conda](https://anaconda.org/anaconda/conda) - Environnement de développement
 
-## Contributing
+## Contributions
 
-Cyril Barrelet, Alessandra
+Théo, Cyril Barrelet, Alessandra
 
 ## Direction Artistique
 
 * **Marius Poirier** _alias_ [@marius.poirier](https://gitlab.polytech.umontpellier.fr/marius.poirier)
+
+## Bruitages et pistes sonores
+
+ Jungle Tribal Music (NO COPYRIGHT) : https://www.youtube.com/watch?v=U0dqq-CiWDY
+* **Tom Cantillon** _alias_ [@tom.cantillon](https://gitlab.polytech.umontpellier.fr/tom.cantillon)
+* **Marius Poirier** _alias_ [@marius.poirier](https://gitlab.polytech.umontpellier.fr/marius.poirier)
+
 
 ## Auteurs
 

@@ -10,7 +10,7 @@ def play_home_sound():
     pygame.mixer.init()
 
     # Charger le fichier audio
-    pygame.mixer.music.load("musics/JungleMusic.mp3")
+    pygame.mixer.music.load("musics/CorailSoundJungleFruitsCatcher.mp3")
 
     # Jouer le fichier audio
     pygame.mixer.music.play()
@@ -20,7 +20,8 @@ def play_game_sound():
     pygame.mixer.music.play()
 
 def play_game_over_sound():
-    pygame.mixer.music.load("musics/JungleMusic.mp3")
+    print("ok")
+    pygame.mixer.music.load("musics/fallaitPasDeconner.mp3")
     pygame.mixer.music.play()
 
 root = tkinter.Tk()
@@ -102,8 +103,12 @@ class Application:
 
 
     def game_over_screen(self):
+        sound_thread = threading.Thread(target=play_game_over_sound)
+        sound_thread.start()
         cv2.imshow("Jungle_Fruit_Catchers", self.losing_background)
         cv2.waitKey(1500)
+        pygame.mixer.music.stop()  # Arrêter le son
+        sound_thread.join()
         player_name = ""
         while True:
             display_image = self.losing_background_name.copy()

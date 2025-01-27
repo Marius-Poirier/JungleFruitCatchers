@@ -84,7 +84,7 @@ class Application:
             elif key == ord('l'):
                 pygame.mixer.music.stop()  # Arrêter le son
                 sound_thread.join()
-                self.leaderboard.display_leaderboard()
+                self.leaderboard_screen()
                 break
         self.close()
 
@@ -167,7 +167,14 @@ class Application:
             
             key = cv2.waitKey(300) & 0xFF
             if key == 13:  # Enter key
+                self.home_screen()
                 break
+
+            elif key == 8:  # Touche Backspace pour supprimer le dernier caractère
+                player_name = player_name[:-1]
+
+            elif 32 <= key <= 126:  # Lettres, chiffres, et symboles standards
+                player_name += chr(key)
 
             key = cv2.waitKey(50) & 0xFF
             if key == ord('p'):  # Lancer la partie
@@ -181,7 +188,7 @@ class Application:
         self.close()
 
     def leaderboard_screen(self):
-        pygame.mixer.music.stop()
+        self.leaderboard.display_leaderboard()
 
     def close(self):
         """Fermer toutes les fenêtres et libérer les ressources."""

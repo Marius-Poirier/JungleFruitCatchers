@@ -4,6 +4,9 @@
 
 Le but du jeu est de rattraper des fruits à l'aide d'un panier dirigé par nos mains et d'éviter les bombes. Le joueur a pour but d'obtenir le plus grand score possible.
 
+## Demo
+
+https://www.youtube.com/watch?v=pxtjd1-5L70
 
 ## Pré-requis
 
